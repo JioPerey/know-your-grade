@@ -11,16 +11,20 @@ img{
 
 html {
   font-size: 16px;
+  scroll-behavior: smooth;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
+  max-width: 100vw;
+  overflow-x: hidden;
   min-height: 100vh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   font-family: 'Poppins', Arial, sans-serif;
   color: #030303;
   background-color: #f5f5f5;
-  padding: 5rem 1rem 30rem 1rem ;
 }
 
 input, button, textarea, select {
@@ -35,6 +39,10 @@ a {
 
 
 /* Main */
+main {
+  padding: 5rem 1rem 1rem 1rem ;
+}
+
 h1 {
   font-size: 1.5rem;
 }
@@ -125,29 +133,105 @@ button {
 }
 
 .grade-breakdown-section .card {
-  display: grid;
+  display: flex;
   flex-direction: column;
+  padding: 1.5rem;
 }
 
-.grade-breakdown-section .card .computed-grade {
-  flex: 1;
+.grade-breakdown-section .card .computed-grade-container {
   display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.point-grade-container {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
 
 .point-grade {
-  font-size: 2rem;
+  font-size: 2.5rem;
   font-weight: 700;
+  line-height: 2.5rem;
 }
 
 .remarks {
+  width: fit-content;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   background-color: #2ECC71;
   color: #fff;
-  display: inline-block;
   padding: 0 0.5rem;
   border-radius: 100px;
+}
+
+.weighted-grade-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.weighted-grade-container .weighted-grade {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 2.5rem;
+}
+
+.weighted-grade-container .label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.hr {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.assessment-item-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.assessment-item-container:nth-child(2) {
+  border-bottom: none;
+}
+
+.assessment-item-container:last-child {
+  margin-top: 1rem;
+  border-bottom: none;
+}
+
+.assessment-item-left {
+  display: flex;
+  align-items: end;
+}
+
+.assessment-title {
+  width: 120px;
+}
+
+.student-score {
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.assessment-item-weight {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.grade-total {
+  font-size: 20px;
+}
+
+.total-weighted-grade {
+  font-size: 1.5rem;
+  font-weight: 600;
 }
