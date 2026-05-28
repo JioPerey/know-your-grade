@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img{
+  display: block;
+  max-width: 100%;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Poppins', Arial, sans-serif;
+  color: #030303;
+  background-color: #f5f5f5;
+  padding: 5rem 1rem 30rem 1rem ;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+a {
+  font-size: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* Main */
+h1 {
+  font-size: 1.5rem;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+}
+
+.component-weight {
+  font-weight: 600;
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.card {
+  width: 100%;
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.15);
+  display: grid;
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+label {
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 12px;
+  margin-left: 3px;
+}
+
+input {
+  display: block;
+  font-size: 14px;
+  border: 1px solid #D3D3D3;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  outline: none;
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-bottom: 2rem;
+} 
+
+button {
+  color: #fff;
+  font-weight: 500;
+  padding: 0.40rem 1.5rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.15s,
+}
+
+.clear-btn {
+  border: 1px solid rgb(96,96,96);
+  color: #030303;
+  background-color: transparent;
+}
+
+.clear-btn:hover {
+  color: #fff;
+  background-color: rgb(96,96,96);
+}
+
+.estimate-grade-btn {
+ background-color: #0D6EFD;
+}
+
+.estimate-grade-btn:hover {
+ background-color: #0d5acf;
+}
+
+.estimate-grade-btn:active {
+ opacity: 0.8;
+}
+
+.grade-breakdown-section .card {
+  display: grid;
+  flex-direction: column;
+}
+
+.grade-breakdown-section .card .computed-grade {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.point-grade {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.remarks {
+  font-size: 12px;
+  font-weight: 500;
+  background-color: #2ECC71;
+  color: #fff;
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 100px;
+}

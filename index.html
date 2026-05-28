@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Grade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/general.css">
+    <link rel="stylesheet" href="styles/header.css">
+  </head>
+  <body>
+    <header>
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="kyg-logo.svg" alt="know your grade logo">
+        </a>
+      </div>
+      <nav>
+        <a href="index.html" class="nav-link active">
+          Lecture
+        </a>
+        <a href="laboratory.html" class="nav-link">
+          Laboratory
+        </a>
+      </nav>
+    </header>
+
+    <main> 
+      <!-- Lecture Exam Section -->
+      <section class="lec-exam-section">
+        <div class="heading">
+          <h1>Lecture Exam</h1>
+          <p class="component-weight">50%</p>
+        </div>
+        <div class="card">
+          <div class="form-field">
+            <label for="lecExamScore">Your Score</label>
+            <input id="lecExamScore" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="lecExamHPS">Highest Possible Score (HPS)</label>
+            <input id="lecExamHPS" type="number" min="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Quizzes Section -->
+      <section class="quizzes-section">
+        <div class="heading">
+          <h1>Quizzes</h1>
+          <p class="component-weight">20%</p>
+        </div>
+        <div class="card">
+          <div class="form-field">
+            <label for="quiz1Score">Quiz 1 Score</label>
+            <input id="quiz1Score" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="quiz1HPS">Quiz 1 HPS</label>
+            <input id="quiz1HPS" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="quiz2Score">Quiz 2 Score</label>
+            <input id="quiz2Score" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="quiz2HPS">Quiz 2 HPS</label>
+            <input id="quiz2HPS" type="number" min="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Assessment Task Section -->
+      <section class="assessment-task-section">
+        <div class="heading">
+          <h1>Assessment Tasks</h1>
+          <p class="component-weight">20%</p>
+        </div>
+        <div class="card">
+          <div class="form-field">
+            <label for="task1Score">Assessment Task 1 Score</label>
+            <input id="task1Score" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="task1HPS">Assessment Task 1 HPS</label>
+            <input id="task1HPS" type="number" min="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Participation Section -->
+      <section class="participation-section">
+        <div class="heading">
+          <h1>Participation</h1>
+          <p class="component-weight">10%</p>
+        </div>
+        <div class="card">
+          <div class="form-field">
+            <label for="participationScore">Est. Partcipation Score (1-10)</label>
+            <input id="participationScore" type="number" min="0">
+          </div>
+          <div class="form-field">
+            <label for="participationScore">Partcipation HPS</label>
+            <input id="participationHPS" type="number" min="0" value="10">
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <div class="actions">
+        <button class="clear-btn">
+          Clear
+        </button>
+        <button class="estimate-grade-btn">
+          Estimated Grade
+        </button>
+      </div>
+
+      <section class="grade-breakdown-section">
+        <h1>Grade Breakdown</h1>
+        <div class="card">
+          <div class="computed-grade">
+            <div class="point-grade-container">
+              <p class="point-grade">
+                1.50
+              </p>
+              <p class="remarks">
+                PASSED
+              </p>
+            </div>
+            <div class="weighted-grade-container">
+              <p>
+                Weighted Grade
+              </p>
+              <p>
+                88.45%
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
