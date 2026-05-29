@@ -88,6 +88,18 @@ input {
   outline: none;
 }
 
+.field-error {
+  display: none;
+  grid-column: span 2;
+  background-color: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #F87171;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
 section {
   margin-bottom: 1.5rem;
 }
@@ -95,7 +107,7 @@ section {
 .actions {
   display: flex;
   justify-content: center;
-  gap: 4rem;
+  gap: 1.5rem;
   margin-bottom: 2rem;
 } 
 
@@ -224,7 +236,7 @@ button {
 
 .assessment-item-weight {
   font-weight: 600;
-  font-size: 1.5rem;
+  font-size: 20px;
 }
 
 .grade-total {
@@ -234,4 +246,12 @@ button {
 .total-weighted-grade {
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.grade-breakdown-section {
+  display: none;
+}
+
+.failed {
+  background-color: #DC3545;
 }

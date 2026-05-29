@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="styles/general.css">
     <link rel="stylesheet" href="styles/header.css">
     <link rel="stylesheet" href="styles/footer.css">
-
   </head>
   <body>
     <header id="header">
@@ -31,20 +30,21 @@
 
     <main> 
       <!-- Lecture Exam Section -->
-      <section id="lec-exam-section" class="lec-exam-section">
+      <section id="lecExamSection" class="lec-exam-section">
         <div class="heading">
           <h1>Lecture Exam</h1>
           <p class="component-weight">50%</p>
         </div>
         <div class="card">
           <div class="form-field">
-            <label for="lecExamScore">Your Score</label>
-            <input id="lecExamScore" type="number" min="0">
+            <label for="lecExamScoreInput">Your Score</label>
+            <input id="lecExamScoreInput" type="number" min="0" value="42">
           </div>
           <div class="form-field">
-            <label for="lecExamHPS">Highest Possible Score (HPS)</label>
-            <input id="lecExamHPS" type="number" min="0">
+            <label for="lecExamHPSInput">Highest Possible Score</label>
+            <input id="lecExamHPSInput" type="number" min="0" value="70">
           </div>
+          <p id="lecExamError" class="field-error"></p>
         </div>
       </section>
 
@@ -56,21 +56,22 @@
         </div>
         <div class="card">
           <div class="form-field">
-            <label for="quiz1Score">Quiz 1 Score</label>
-            <input id="quiz1Score" type="number" min="0">
+            <label for="quiz1ScoreInput">Quiz 1 Score</label>
+            <input id="quiz1ScoreInput" type="number" min="0" value="25">
           </div>
           <div class="form-field">
-            <label for="quiz1HPS">Quiz 1 HPS</label>
-            <input id="quiz1HPS" type="number" min="0">
+            <label for="quiz1HPSInput">Quiz 1 HPS</label>
+            <input id="quiz1HPSInput" type="number" min="0" value="30">
           </div>
           <div class="form-field">
-            <label for="quiz2Score">Quiz 2 Score</label>
-            <input id="quiz2Score" type="number" min="0">
+            <label for="quiz2ScoreInput">Quiz 2 Score</label>
+            <input id="quiz2ScoreInput" type="number" min="0" value="25">
           </div>
           <div class="form-field">
-            <label for="quiz2HPS">Quiz 2 HPS</label>
-            <input id="quiz2HPS" type="number" min="0">
+            <label for="quiz2HPSInput">Quiz 2 HPS</label>
+            <input id="quiz2HPSInput" type="number" min="0" value="30">
           </div>
+          <p id="quizzesError" class="field-error"></p>
         </div>
       </section>
 
@@ -82,13 +83,14 @@
         </div>
         <div class="card">
           <div class="form-field">
-            <label for="task1Score">Assessment Task 1 Score</label>
-            <input id="task1Score" type="number" min="0">
+            <label for="task1ScoreInput">Task 1 Score</label>
+            <input id="task1ScoreInput" type="number" min="0" value="75">
           </div>
           <div class="form-field">
-            <label for="task1HPS">Assessment Task 1 HPS</label>
-            <input id="task1HPS" type="number" min="0">
+            <label for="task1HPSInput">Task 1 HPS</label>
+            <input id="task1HPSInput" type="number" min="0" value="75">
           </div>
+          <p id="task1Error" class="field-error"></p>
         </div>
       </section>
 
@@ -100,43 +102,44 @@
         </div>
         <div class="card">
           <div class="form-field">
-            <label for="participationScore">Est. Partcipation Score (1-10)</label>
-            <input id="participationScore" type="number" min="0">
+            <label for="participationScoreInput">Estimated Score</label>
+            <input id="participationScoreInput" type="number" min="0" value="10">
           </div>
           <div class="form-field">
-            <label for="participationScore">Partcipation HPS</label>
-            <input id="participationHPS" type="number" min="0" value="10">
+            <label for="participationHPSInput">Participation HPS</label>
+            <input id="participationHPSInput" type="number" min="0" value="10">
           </div>
+          <p id="participationError" class="field-error"></p>
         </div>
       </section>
 
       <!-- Buttons -->
       <div class="actions">
-        <button class="clear-btn">
+        <button id="clearBtn" class="clear-btn">
           Clear
         </button>
-        <button class="estimate-grade-btn">
+        <button id="estimateGradeBtn" class="estimate-grade-btn">
           Estimated Grade
         </button>
       </div>
 
-      <section class="grade-breakdown-section">
+      <!-- Grade Breakdown Sections -->
+      <section id="gradeBreakdownSection" class="grade-breakdown-section">
         <h1>Grade Breakdown</h1>
         <div class="card">
           <div class="computed-grade-container">
             <div class="weighted-grade-container">
-              <p class="weighted-grade">
-                88.45
+              <p id="weightedGrade" class="weighted-grade">
               </p>
               <p class="label">
                 Weighted Grade
               </p>
             </div>
             <div class="point-grade-container">
-              <p class="point-grade">
+              <p id="pointGrade" class="point-grade">
                 1.50
               </p>
-              <p class="remarks">
+              <p id="remarks" class="remarks">
                 PASSED
               </p>
             </div>
@@ -149,15 +152,15 @@
                   Lecture Exam
                 </p>
                 <p>
-                  <span class="student-score">
-                    60
+                  <span id="lecExamScore" class="student-score">
+                    
                   </span>
-                  / 70
+                  / <span id="lecExamHPS"></span>
                 </p>
               </div>
               <div class="assessment-item-right">
-                <p class="assessment-item-weight">
-                  40%
+                <p id="lecExamWeightField" class="assessment-item-weight">
+                  
                 </p>
               </div>
             </div>
@@ -167,10 +170,10 @@
                   Quiz 1
                 </p>
                 <p>
-                  <span class="student-score">
-                    25
+                  <span id="quiz1Score" class="student-score">
+                    
                   </span>
-                  / 30
+                  / <span id="quiz1HPS"></span>
                 </p>
               </div>
             </div>
@@ -180,15 +183,15 @@
                   Quiz 2
                 </p>
                 <p>
-                  <span class="student-score">
-                  25
+                  <span id="quiz2Score" class="student-score">
+                  
                   </span>
-                  / 30
+                  / <span id="quiz2HPS"></span>
                 </p>
               </div>
               <div class="assessment-item-right">
-                <p class="assessment-item-weight">
-                  18%
+                <p id="quizzesWeightField" class="assessment-item-weight">
+                  
                 </p>
               </div>
             </div>
@@ -198,15 +201,15 @@
                   Assessment Task 1
                 </p>
                 <p>
-                  <span class="student-score">
-                  70
+                  <span id="task1Score" class="student-score">
+                  
                   </span>
-                  / 75
+                  / <span id="task1HPS"></span>
                 </p>
               </div>
               <div class="assessment-item-right">
-                <p class="assessment-item-weight">
-                  18%
+                <p id="tasksWeightField" class="assessment-item-weight">
+                  
                 </p>
               </div>
             </div>
@@ -216,15 +219,14 @@
                   Participation
                 </p>
                 <p>
-                  <span class="student-score">
-                  10
+                  <span id="participationScore" class="student-score">
                   </span>
-                  / 10
+                  / <span id="participationHPS"></span>
                 </p>
               </div>
               <div class="assessment-item-right">
-                <p class="assessment-item-weight">
-                  10%
+                <p id="participationWeightField" class="assessment-item-weight">
+                  
                 </p>
               </div>
             </div>
@@ -235,8 +237,8 @@
                 </p>
               </div>
               <div class="assessment-item-right">
-                <p class="total-weighted-grade">
-                  96%
+                <p id="totalWeightedGradeField" class="total-weighted-grade">
+                  
                 </p>
               </div>
             </div>
@@ -271,9 +273,8 @@
           &copy; 2026 kyg.com. All rights reserved.
         </p>
       </div>
-      <a href="#lec-exam-section">
-          <img class="arrow-up-icon" src="icons/arrow-up-circle-icon.svg" alt="arrow up icon">
-      </a>
+      <img id="arrowUpIcon" class="arrow-up-icon" src="icons/arrow-up-circle-icon.svg" alt="arrow up icon">
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
