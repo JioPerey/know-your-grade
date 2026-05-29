@@ -137,112 +137,75 @@
             </div>
             <div class="point-grade-container">
               <p id="pointGrade" class="point-grade">
-                1.50
+                --
               </p>
               <p id="remarks" class="remarks">
-                PASSED
+                --
               </p>
             </div>
           </div>
-          <div class="hr"></div>
-          <div class="grade-breakdown-container">
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="assessment-title">
-                  Lecture Exam
-                </p>
-                <p>
-                  <span id="lecExamScore" class="student-score">
-                    
-                  </span>
-                  / <span id="lecExamHPS"></span>
-                </p>
-              </div>
-              <div class="assessment-item-right">
-                <p id="lecExamWeightField" class="assessment-item-weight">
-                  
-                </p>
-              </div>
-            </div>
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="assessment-title">
-                  Quiz 1
-                </p>
-                <p>
-                  <span id="quiz1Score" class="student-score">
-                    
-                  </span>
-                  / <span id="quiz1HPS"></span>
-                </p>
-              </div>
-            </div>
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="assessment-title">
-                  Quiz 2
-                </p>
-                <p>
-                  <span id="quiz2Score" class="student-score">
-                  
-                  </span>
-                  / <span id="quiz2HPS"></span>
-                </p>
-              </div>
-              <div class="assessment-item-right">
-                <p id="quizzesWeightField" class="assessment-item-weight">
-                  
-                </p>
-              </div>
-            </div>
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="assessment-title">
-                  Assessment Task 1
-                </p>
-                <p>
-                  <span id="task1Score" class="student-score">
-                  
-                  </span>
-                  / <span id="task1HPS"></span>
-                </p>
-              </div>
-              <div class="assessment-item-right">
-                <p id="tasksWeightField" class="assessment-item-weight">
-                  
-                </p>
-              </div>
-            </div>
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="assessment-title">
-                  Participation
-                </p>
-                <p>
-                  <span id="participationScore" class="student-score">
-                  </span>
-                  / <span id="participationHPS"></span>
-                </p>
-              </div>
-              <div class="assessment-item-right">
-                <p id="participationWeightField" class="assessment-item-weight">
-                  
-                </p>
-              </div>
-            </div>
-            <div class="assessment-item-container">
-              <div class="assessment-item-left">
-                <p class="grade-total">
-                  Total
-                </p>
-              </div>
-              <div class="assessment-item-right">
-                <p id="totalWeightedGradeField" class="total-weighted-grade">
-                  
-                </p>
-              </div>
-            </div>
-          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Score</th>
+                <th>Weight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="assesment-title">Lecture Exam</td>
+                <td class="score-cell">
+                  <span id="lecExamScore" class="student-score">--</span>
+                  / <span id="lecExamHPS">--</span>
+                </td>
+                <td id="lecExamWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr class="quiz-group-row">
+                <td class="assesment-title">Quizzes</td>
+                <td></td>
+                <td id="quizzesWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr class="quiz-child-row">
+                <td class="assesment-title quiz-child-title">Quiz 1</td>
+                <td class="score-cell">
+                  <span id="quiz1Score" class="student-score">--</span>
+                  / <span id="quiz1HPS">--</span>
+                </td>
+                <td></td>
+              </tr>
+              <tr class="quiz-child-row quiz-child-last">
+                <td class="assesment-title quiz-child-title">Quiz 2</td>
+                <td class="score-cell">
+                  <span id="quiz2Score" class="student-score">--</span>
+                  / <span id="quiz2HPS">--</span>
+                </td>
+                <td></td>
+              </tr>
+
+              <tr>
+                <td class="assesment-title">Task 1</td>
+                <td class="score-cell">
+                  <span id="task1Score" class="student-score">--</span>
+                  / <span id="task1HPS">--</span>
+                </td>
+                <td id="tasksWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr>
+                <td class="assesment-title">Participation</td>
+                <td class="score-cell">
+                  <span id="participationScore" class="student-score">--</span>
+                  / <span id="participationHPS">--</span>
+                </td>
+                <td id="participationWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr>
+                <td class="grade-total">Total</td>
+                <td></td>
+                <td id="totalWeightedGradeField" class="total-weighted-grade">--</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
