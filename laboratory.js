@@ -1,0 +1,106 @@
+const d = document;
+
+const labExamSection = d.getElementById("labExamSection");
+const arrowUpIcon = d.getElementById("arrowUpIcon");
+
+if (arrowUpIcon && labExamSection) {
+  arrowUpIcon.addEventListener("click", () => {
+    labExamSection.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+// Input Fields
+const labExamScoreInput = d.getElementById("labExamScoreInput");
+const labExamHPSInput = d.getElementById("labExamHPSInput");
+const labExamError = d.getElementById("labExamError");
+
+const labQuiz1ScoreInput = d.getElementById("labQuiz1ScoreInput");
+const labQuiz1HPSInput = d.getElementById("labQuiz1HPSInput");
+const labQuiz2ScoreInput = d.getElementById("labQuiz2ScoreInput");
+const labQuiz2HPSInput = d.getElementById("labQuiz2HPSInput");
+const labQuizError = d.getElementById("labQuizError");
+
+const clearLabFieldsBtn = d.getElementById("clearLabFieldsBtn");
+const estimateLabGradeBtn = d.getElementById("estimateLabGradeBtn");
+
+// Grade Breakdown Fields
+const gradeBreakdownSection = d.getElementById("gradeBreakdownSection");
+const weightedGrade = d.getElementById("weightedGrade");
+const pointGrade = d.getElementById("pointGrade");
+const remarks = d.getElementById("remarks");
+
+const labExamScoreField = d.getElementById("labExamScoreField");
+const labExamHPSField = d.getElementById("labExamHPSField");
+const labExamWeightField = d.getElementById("labExamWeightField");
+
+const labQuiz1ScoreField = d.getElementById("labQuiz1ScoreField");
+const labQuiz1HPSField = d.getElementById("labQuiz1HPSField");
+const labQuiz2ScoreField = d.getElementById("labQuiz2ScoreField");
+const labQuiz2HPSField = d.getElementById("labQuiz2HPSField");
+const labExercisesWeightField = d.getElementById("labExercisesWeightField");
+
+const totalWeightedGradeField = d.getElementById("totalWeightedGradeField");
+
+// Buttons
+clearLabFieldsBtn.addEventListener("click", clearLabFields);
+estimateLabGradeBtn.addEventListener("click", estimateLabGrade);
+
+function clearLabErrors() {
+  [labExamError, labQuizError].forEach(hideError);
+}
+
+function clearLabFields() {
+  gradeBreakdownSection.style.display = "none";
+  labExamScoreInput.value = "";
+  labExamHPSInput.value = "";
+  labQuiz1ScoreInput.value = "";
+  labQuiz1HPSInput.value = "";
+  labQuiz2ScoreInput.value = "";
+  labQuiz2HPSInput.value = "";
+  labExamScoreInput.focus();
+  clearLabErrors();
+}
+
+function estimateLabGrade() {
+  clearLabErrors();
+  gradeBreakdownSection.style.display = "none";
+
+  const labExam = validateInputPair(labExamScoreInput, labExamHPSInput, "Laboratory Exam", labExamError);
+  if (!labExam.valid) {
+    return showError(labExam.errorElement, labExam.error);
+  }
+
+  const labQuiz1 = validateInputPair(labQuiz1ScoreInput, labQuiz1HPSInput, "Lab Quiz 1", labQuizError);
+  if (!labQuiz1.valid) {
+    return showError(labQuiz1.errorElement, labQuiz1.error);
+  }
+
+  const labQuiz2 = validateInputPair(labQuiz2ScoreInput, labQuiz2HPSInput, "Lab Quiz 2", labQuizError);
+  if (!labQuiz2.valid) {
+    return showError(labQuiz2.errorElement, labQuiz2.error);
+  }
+
+  const labExamWeight = (labExam.score / labExam.hps) * 60;
+  const labExercisesWeight = ((labQuiz1.score + labQuiz2.score) / (labQuiz1.hps + labQuiz2.hps)) * 40;
+  const totalWeightedGrade = labExamWeight + labExercisesWeight;
+
+  gradeBreakdownSection.style.display = "block";
+
+  labExamScoreField.textContent = labExam.score;
+  labExamHPSField.textContent = labExam.hps;
+  labExamWeightField.textContent = `${labExamWeight.toFixed(2)}%`;
+
+  labQuiz1ScoreField.textContent = labQuiz1.score;
+  labQuiz1HPSField.textContent = labQuiz1.hps;
+  labQuiz2ScoreField.textContent = labQuiz2.score;
+  labQuiz2HPSField.textContent = labQuiz2.hps;
+  labExercisesWeightField.textContent = `${labExercisesWeight.toFixed(2)}%`;
+
+  totalWeightedGradeField.textContent = `${totalWeightedGrade.toFixed(2)}%`;
+  weightedGrade.textContent = totalWeightedGrade.toFixed(2);
+
+  pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
+  remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
+
+  gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
+}

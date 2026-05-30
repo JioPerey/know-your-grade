@@ -48,11 +48,11 @@
         </div>
       </section>
 
-      <!-- Quizzes Section -->
+      <!-- Laboratory Exercise Section -->
       <section class="lab-exercises-section">
         <div class="heading">
           <h1>Laboratory Exercises</h1>
-          <p class="component-weight">20%</p>
+          <p class="component-weight">40%</p>
         </div>
         <div class="card">
           <div class="form-field">
@@ -60,8 +60,8 @@
             <input id="labQuiz1ScoreInput" type="number" min="0" value="3">
           </div>
           <div class="form-field">
-            <label for="labQuiz2HPSInput">Lab Quiz 1 HPS</label>
-            <input id="labQuiz2HPSInput" type="number" min="0" value="4">
+            <label for="labQuiz1HPSInput">Lab Quiz 1 HPS</label>
+            <input id="labQuiz1HPSInput" type="number" min="0" value="4">
           </div>
           <div class="form-field">
             <label for="labQuiz2ScoreInput">Lab Quiz 2</label>
@@ -77,15 +77,15 @@
 
       <!-- Buttons -->
       <div class="actions">
-        <button id="clearBtn" class="clear-btn">
+        <button id="clearLabFieldsBtn" class="clear-btn">
           Clear
         </button>
-        <button id="estimateGradeBtn" class="estimate-grade-btn">
-          Estimated Grade
+        <button id="estimateLabGradeBtn" class="estimate-grade-btn">
+          Estimate Grade
         </button>
       </div>
 
-      <!-- Grade Breakdown Sections -->
+      <!-- Grade Breakdown Section -->
       <section id="gradeBreakdownSection" class="grade-breakdown-section">
         <h1>Grade Breakdown</h1>
         <div class="card">
@@ -111,55 +111,38 @@
               <tr>
                 <th>Component</th>
                 <th>Score</th>
-                <th>Weight</th>
+                <th>Percentage</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="assesment-title">Lecture Exam</td>
+                <td class="assesment-title">Laboratory Exam</td>
                 <td class="score-cell">
-                  <span id="lecExamScore" class="student-score">--</span>
-                  / <span id="lecExamHPS">--</span>
+                  <span id="labExamScoreField" class="student-score">--</span>
+                  / <span id="labExamHPSField">--</span>
                 </td>
-                <td id="lecExamWeightField" class="assessment-item-weight">--</td>
+                <td id="labExamWeightField" class="assessment-item-weight">--</td>
               </tr>
               <tr class="quiz-group-row">
-                <td class="assesment-title">Quizzes</td>
+                <td class="assesment-title">Laboratory Exercises</td>
                 <td></td>
-                <td id="quizzesWeightField" class="assessment-item-weight">--</td>
+                <td id="labExercisesWeightField" class="assessment-item-weight">--</td>
               </tr>
               <tr class="quiz-child-row">
-                <td class="assesment-title quiz-child-title">Quiz 1</td>
+                <td class="assesment-title quiz-child-title">Lab Quiz 1</td>
                 <td class="score-cell">
-                  <span id="quiz1Score" class="student-score">--</span>
-                  / <span id="quiz1HPS">--</span>
+                  <span id="labQuiz1ScoreField" class="student-score">--</span>
+                  / <span id="labQuiz1HPSField">--</span>
                 </td>
                 <td></td>
               </tr>
               <tr class="quiz-child-row quiz-child-last">
-                <td class="assesment-title quiz-child-title">Quiz 2</td>
+                <td class="assesment-title quiz-child-title">Lab Quiz 2</td>
                 <td class="score-cell">
-                  <span id="quiz2Score" class="student-score">--</span>
-                  / <span id="quiz2HPS">--</span>
+                  <span id="labQuiz2ScoreField" class="student-score">--</span>
+                  / <span id="labQuiz2HPSField">--</span>
                 </td>
                 <td></td>
-              </tr>
-
-              <tr>
-                <td class="assesment-title">Task 1</td>
-                <td class="score-cell">
-                  <span id="task1Score" class="student-score">--</span>
-                  / <span id="task1HPS">--</span>
-                </td>
-                <td id="tasksWeightField" class="assessment-item-weight">--</td>
-              </tr>
-              <tr>
-                <td class="assesment-title">Participation</td>
-                <td class="score-cell">
-                  <span id="participationScore" class="student-score">--</span>
-                  / <span id="participationHPS">--</span>
-                </td>
-                <td id="participationWeightField" class="assessment-item-weight">--</td>
               </tr>
               <tr>
                 <td class="grade-total">Total</td>
@@ -275,6 +258,7 @@
       </div>
       <img id="arrowUpIcon" class="arrow-up-icon" src="icons/arrow-up-circle-icon.svg" alt="arrow up icon">
     </footer>
-    <script src="script.js"></script>
+    <script src="shared.js"></script>
+    <script src="laboratory.js"></script>
   </body>
 </html>

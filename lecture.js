@@ -25,7 +25,7 @@ const participationScoreInput = d.getElementById("participationScoreInput");
 const participationHPSInput = d.getElementById("participationHPSInput");
 
 const clearBtn = d.getElementById("clearBtn");
-const estimateGradeBtn = d.getElementById("estimateGradeBtn");
+const estimateLecGradeBtn = d.getElementById("estimateLecGradeBtn");
 
 const lecExamError = d.getElementById("lecExamError");
 const quizzesError = d.getElementById("quizzesError");
@@ -34,9 +34,9 @@ const participationError = d.getElementById("participationError");
 
 // Buttons
 clearBtn.addEventListener("click", clearFields);
-estimateGradeBtn.addEventListener("click", estimateGrade);
+estimateLecGradeBtn.addEventListener("click", estimateLecGrade);
 
-// Grade Breakdown Fields 
+// Grade Breakdown Fields
 const lecExamScore = d.getElementById("lecExamScore");
 const lecExamHPS = d.getElementById("lecExamHPS");
 const lecExamWeightField = d.getElementById("lecExamWeightField");
@@ -62,60 +62,6 @@ const weightedGrade = d.getElementById("weightedGrade");
 const pointGrade = d.getElementById("pointGrade");
 const remarks = d.getElementById("remarks");
 
-function validateInputPair(scoreInput, hpsInput, sectionName, errorElement) {
-  const score = scoreInput.valueAsNumber;
-  const hps = hpsInput.valueAsNumber;
-
-  if (Number.isNaN(score) || Number.isNaN(hps)) {
-    return { 
-      valid: false, 
-      error: `Please fill out both fields for ${sectionName}.`, 
-      errorElement 
-    };
-  }
-
-  if (hps <= 0) {
-    return { 
-      valid: false, 
-      error: `HPS for ${sectionName} must be greater than 0.`, 
-      errorElement 
-    };
-  }
-
-  if (score < 0) {
-    return { 
-      valid: false, 
-      error: `Score for ${sectionName} cannot be negative.`, 
-      errorElement 
-    };
-  }
-
-  if (score > hps) {
-    return { 
-      valid: false, 
-      error: `Score for ${sectionName} cannot exceed its HPS.`, 
-      errorElement 
-    };
-  }
-
-  return { 
-    valid: true, 
-    score, 
-    hps 
-  };
-}
-
-function showError(element, message) {
-  element.textContent = message;
-  element.style.display = "block";
-  element.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function hideError(element) {
-  element.textContent = "";
-  element.style.display = "none";
-}
-
 function clearAllErrors() {
   [lecExamError, quizzesError, task1Error, participationError].forEach(hideError);
 }
@@ -136,12 +82,11 @@ function clearFields() {
   clearAllErrors();
 }
 
-function estimateGrade() {
+function estimateLecGrade() {
   clearAllErrors();
   gradeBreakdownSection.style.display = "none";
 
   const lecExam = validateInputPair(lecExamScoreInput, lecExamHPSInput, "Lecture Exam", lecExamError);
-
   if (!lecExam.valid) {
     return showError(lecExam.errorElement, lecExam.error);
   }
@@ -193,53 +138,10 @@ function estimateGrade() {
   participationWeightField.textContent = `${participationWeight.toFixed(2)}%`;
 
   totalWeightedGradeField.textContent = `${totalWeightedGrade.toFixed(2)}%`;
-
   weightedGrade.textContent = totalWeightedGrade.toFixed(2);
 
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
-  remarks.textContent = getGradeRemarks(totalWeightedGrade);
+  remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
 
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-const getGradeRemarks = (estimatedGrade) => {
-  if (estimatedGrade > 100 || estimateGrade < 0) {
-    return "Invalid grade";
-  }
-
-  if (estimatedGrade >= 60) {
-    return "PASSED";
-  }
-  
-  remarks.classList.add("failed")
-  return "FAILED";
-}
-
-// function that determines the equivalent point grade of the weighted grade
-const getGradeEquivalent = (estimatedGrade) => {
-	if (estimatedGrade > 100) {
-		return "Grade cannot be greater than 100."
-	} else if (estimatedGrade >= 96) {
-		return "1.00";
-	} else if (estimatedGrade >= 92) {
-		return "1.25";
-	} else if (estimatedGrade >= 88) {
-		return "1.50";
-	} else if (estimatedGrade >= 84) {
-		return "1.75";
-	} else if (estimatedGrade >= 80) {
-		return "2.00";
-	} else if (estimatedGrade >= 75) {
-		return "2.25";
-	} else if (estimatedGrade >= 70) {
-		return "2.50";
-	} else if (estimatedGrade >= 65) {
-		return "2.75";
-	} else if (estimatedGrade >= 60) {
-		return "3.00";
-	} else if (estimatedGrade >= 0) {
-		return "5.00";
-	} else {
-		return "Grade cannot be negative."
-	}
 }

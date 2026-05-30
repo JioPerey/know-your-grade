@@ -1,0 +1,94 @@
+function validateInputPair(scoreInput, hpsInput, sectionName, errorElement) {
+  const score = scoreInput.valueAsNumber;
+  const hps = hpsInput.valueAsNumber;
+
+  if (Number.isNaN(score) || Number.isNaN(hps)) {
+    return {
+      valid: false,
+      error: `Please fill out both fields for ${sectionName}.`,
+      errorElement
+    };
+  }
+
+  if (hps <= 0) {
+    return {
+      valid: false,
+      error: `HPS for ${sectionName} must be greater than 0.`,
+      errorElement
+    };
+  }
+
+  if (score < 0) {
+    return {
+      valid: false,
+      error: `Score for ${sectionName} cannot be negative.`,
+      errorElement
+    };
+  }
+
+  if (score > hps) {
+    return {
+      valid: false,
+      error: `Score for ${sectionName} cannot exceed its HPS.`,
+      errorElement
+    };
+  }
+
+  return {
+    valid: true,
+    score,
+    hps
+  };
+}
+
+function showError(element, message) {
+  element.textContent = message;
+  element.style.display = "block";
+  element.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function hideError(element) {
+  element.textContent = "";
+  element.style.display = "none";
+}
+
+function getGradeEquivalent(estimatedGrade) {
+  if (estimatedGrade > 100) {
+    return "Grade cannot be greater than 100.";
+  } else if (estimatedGrade >= 96) {
+    return "1.00";
+  } else if (estimatedGrade >= 92) {
+    return "1.25";
+  } else if (estimatedGrade >= 88) {
+    return "1.50";
+  } else if (estimatedGrade >= 84) {
+    return "1.75";
+  } else if (estimatedGrade >= 80) {
+    return "2.00";
+  } else if (estimatedGrade >= 75) {
+    return "2.25";
+  } else if (estimatedGrade >= 70) {
+    return "2.50";
+  } else if (estimatedGrade >= 65) {
+    return "2.75";
+  } else if (estimatedGrade >= 60) {
+    return "3.00";
+  } else if (estimatedGrade >= 0) {
+    return "5.00";
+  } else {
+    return "Grade cannot be negative.";
+  }
+}
+
+function getGradeRemarks(remarksElement, estimatedGrade) {
+  if (estimatedGrade > 100 || estimatedGrade < 0) {
+    return "Invalid grade";
+  }
+
+  if (estimatedGrade >= 60) {
+    return "PASSED";
+  }
+
+  remarksElement.classList.add("failed");
+  return "FAILED";
+}
