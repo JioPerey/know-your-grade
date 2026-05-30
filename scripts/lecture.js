@@ -117,7 +117,7 @@ function estimateLecGrade() {
   const participationWeight = (participation.score / participation.hps) * 10;
   const totalWeightedGrade = lecExamWeight + quizzesWeight + tasksWeight + participationWeight;
 
-  gradeBreakdownSection.style.display = "block";
+  remarks.classList.remove("failed");
 
   lecExamScore.textContent = lecExam.score;
   lecExamHPS.textContent = lecExam.hps;
@@ -143,5 +143,6 @@ function estimateLecGrade() {
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
 
+  gradeBreakdownSection.style.display = "block";
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

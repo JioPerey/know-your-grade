@@ -84,7 +84,7 @@ function estimateLabGrade() {
   const labExercisesWeight = ((labQuiz1.score + labQuiz2.score) / (labQuiz1.hps + labQuiz2.hps)) * 40;
   const totalWeightedGrade = labExamWeight + labExercisesWeight;
 
-  gradeBreakdownSection.style.display = "block";
+  remarks.classList.remove("failed");
 
   labExamScoreField.textContent = labExam.score;
   labExamHPSField.textContent = labExam.hps;
@@ -102,5 +102,6 @@ function estimateLabGrade() {
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
 
+  gradeBreakdownSection.style.display = "block";
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

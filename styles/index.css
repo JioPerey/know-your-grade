@@ -90,6 +90,10 @@ input {
   outline: none;
 }
 
+input::placeholder {
+  font-size: 12px;
+}
+
 .field-error {
   display: none;
   grid-column: span 2;

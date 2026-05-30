@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Know Your Grade</title>
+    <link rel="icon" type="image/svg+xml" href="assets/k.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/footer.css">
+  </head>
+  <body>
+    <header id="header">
+      <div class="logo-container">
+        <a href="index.html">
+          <img src="assets/kyg-logo.svg" alt="know your grade logo">
+        </a>
+      </div>
+      <nav>
+        <a href="index.html" class="nav-link">
+          Lecture
+        </a>
+        <a href="laboratory.html" class="nav-link">
+          Laboratory
+        </a>
+        <a href="final-grade.html" class="nav-link active">
+          Final Grade
+        </a>
+      </nav>
+    </header>
+
+    <main> 
+      <!-- Final Grade Section -->
+      <section id="finalGradeSection" class="final-grade-section">
+        <div class="heading">
+          <h1>Final Grade</h1>
+        </div>
+        <div class="card">
+          <div class="form-field">
+            <label for="lecGradeInput">Lecture (60%)</label>
+            <input id="lecGradeInput" type="number" min="0" max="100" value="90" placeholder="Enter your lecture grade">
+          </div>
+          <div class="form-field">
+            <label for="labGradeInput">Laboratory (40%)</label>
+            <input id="labGradeInput" type="number" min="0" max="100" value="90" placeholder="Enter your laboratory grade">
+          </div>
+          <p id="finalGradeError" class="field-error"></p>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <div class="actions">
+        <button id="clearFinalGradeFieldsBtn" class="clear-btn">
+          Clear
+        </button>
+        <button id="estimateFinalGradeBtn" class="estimate-grade-btn">
+          Estimate Final Grade
+        </button>
+      </div>
+
+      <!-- Final Grade Breakdown Sections -->
+      <section id="gradeBreakdownSection" class="grade-breakdown-section">
+        <h1>Final Grade Breakdown</h1>
+        <div class="card">
+          <div class="computed-grade-container">
+            <div class="weighted-grade-container">
+              <p id="weightedGrade" class="weighted-grade">
+                94.23
+              </p>
+              <p class="label">
+                Weighted Grade
+              </p>
+            </div>
+            <div class="point-grade-container">
+              <p id="pointGrade" class="point-grade">
+                1.25
+              </p>
+              <p id="remarks" class="remarks">
+                PASSED
+              </p>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Grade</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="assesment-title">Lecture</td>
+                <td class="score-cell" id="lecGradeField">
+                  90.23
+                </td>
+                <td id="lecGradeWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr>
+                <td class="assesment-title">Laboratory</td>
+                <td class="score-cell" id="labGradeField">
+                  96.25
+                </td>
+                <td id="labGradeWeightField" class="assessment-item-weight">--</td>
+              </tr>
+              <tr>
+                <td class="grade-total">Total</td>
+                <td></td>
+                <td id="totalWeightedGradeField" class="total-weighted-grade">--</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Grading System Section -->
+      <section class="grading-system-section">
+        <h1>Grading System</h1>
+        <div class="card">
+          <table>     
+            <thead>
+              <tr>
+                <th>Grade Range</th>
+                <th>Point Grade</th>
+                <th>Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100 - 96</td>
+                <td>1.00</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>95 - 92</td>
+                <td>1.25</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>91 - 88</td>
+                <td>1.50</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>87 - 84</td>
+                <td>1.75</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>83 - 80</td>
+                <td>2.00</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>79 - 75</td>
+                <td>2.25</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>74 - 70</td>
+                <td>2.50</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>69 - 65</td>
+                <td>2.75</td>
+                <td>PASSED</td>
+              </tr>
+              <tr>
+                <td>64 - 60</td>
+                <td>3.00</td>
+                <td>PASSED</td>
+              </tr>
+              <tr class="failed-row">
+                <td>59 - 0</td>
+                <td>5.00</td>
+                <td>FAILED</td>
+              </tr>
+              <tr class="muted-row">
+                <td colspan="2">Incomplete</td>
+                <td>INC</td>
+              </tr>
+              <tr class="muted-row">
+                <td colspan="2">Officially Dropped</td>
+                <td>OD</td>
+              </tr>
+              <tr class="muted-row">
+                <td colspan="2">Unofficially Dropped</td>
+                <td>UD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p class="footer-title">
+          Exclusively built for 
+          <a 
+            href="https://www.facebook.com/ucpncofficial" 
+            class="university-name"
+            target="_blank"
+          >
+            University of Cabuyao
+          </a> 
+          students
+        </p>
+        <p class="developer">
+          Developed by <span class="developer-name">Jio Perey</span>
+        </p>
+        <p class="copyright">
+          &copy; 2026 kyg.com. All rights reserved.
+        </p>
+      </div>
+      <img id="arrowUpIcon" class="arrow-up-icon" src="icons/arrow-up-circle-icon.svg" alt="arrow up icon">
+    </footer>
+    <script src="scripts/shared.js"></script>
+    <script src="scripts/final-grade.js"></script>
+  </body>
+</html>
