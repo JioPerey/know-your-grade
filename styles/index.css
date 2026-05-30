@@ -60,6 +60,8 @@ h1 {
   font-style: italic;
 }
 
+/* Card */
+
 .card {
   width: 100%;
   background-color: #fff;
@@ -104,6 +106,8 @@ section {
   margin-bottom: 1.5rem;
 }
 
+/* Buttons */
+
 .actions {
   display: flex;
   justify-content: center;
@@ -143,6 +147,8 @@ button {
 .estimate-grade-btn:active {
  opacity: 0.8;
 }
+
+/* Grade Breakdown */
 
 .grade-breakdown-section .card {
   display: flex;
@@ -273,4 +279,26 @@ tbody tr:last-child td {
 
 .quiz-child-last td {
   border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Grading System */
+.grading-system-section .card {
+  grid-template-columns: 1fr;
+}
+
+.grading-system-section .card table tbody td {
+  text-align: center;
+}
+
+.failed-row {
+  color: #DC3545;
+}
+
+.muted-row {
+  color: rgb(96,96,96);
+}
+
+.grading-system-section .card table tbody .muted-row td:first-child {
+  text-align: left;
+  padding-left: 1.5rem;
 }
