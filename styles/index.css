@@ -290,6 +290,10 @@ tbody tr:last-child td {
   text-align: center;
 }
 
+.grading-system-section .card table tbody tr:last-child td {
+  border-top: none;
+}
+
 .failed-row {
   color: #DC3545;
 }
