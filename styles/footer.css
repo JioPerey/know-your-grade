@@ -8,8 +8,6 @@ footer {
   align-items: center;
   justify-content: center;
 }
-
-
 footer .container {
   display: flex;
   flex-direction: column;

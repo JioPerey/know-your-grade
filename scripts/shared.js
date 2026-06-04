@@ -1,3 +1,62 @@
+// Collapsible Sidebar Function
+(function() {
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("sidebarBackdrop");
+  const hamburger = document.getElementById("hamburgerBtn");
+
+  function isDesktop() {
+    return window.matchMedia("(min-width: 1200px)").matches;
+  }
+
+  function openSidebar() {
+    sidebar.classList.add("sidebar-open");
+    hamburger.classList.add("is-open");
+
+    if (isDesktop()) {
+      document.body.classList.add("sidebar-expanded");
+    } else {
+      document.body.style.overflow = "hidden";
+      backdrop.classList.add("is-visible");
+    }
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove("sidebar-open");
+    hamburger.classList.remove("is-open");
+    document.body.classList.remove("sidebar-expanded");
+    document.body.style.overflow = "";
+    backdrop.classList.remove("is-visible");
+  }
+
+  hamburger.addEventListener("click", function() {
+    sidebar.classList.contains("sidebar-open") ? closeSidebar() : openSidebar();
+  });
+
+  backdrop.addEventListener("click", closeSidebar);
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && sidebar.classList.contains("sidebar-open")) {
+      closeSidebar();
+    }
+  });
+
+  window.addEventListener("resize", function() {
+    if (!sidebar.classList.contains("sidebar-open")) {
+      return;
+    }
+
+    if (isDesktop()) {
+      document.body.classList.add("sidebar-expanded");
+      document.body.style.overflow = "";
+      backdrop.classList.remove("is-visible");
+    } else {
+      document.body.classList.remove("sidebar-expanded");
+      document.body.style.overflow = "hidden";
+      backdrop.classList.add("is-visible");
+    }
+  })
+})();
+
 function validateInputPair(scoreInput, hpsInput, sectionName, errorElement) {
   const score = scoreInput.valueAsNumber;
   const hps = hpsInput.valueAsNumber;

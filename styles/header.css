@@ -3,31 +3,55 @@ header {
   top: 0;
   left: 0;
   right: 0;
-  height: 64px;
-  background-color: #fff;
-  border-bottom: 1px solid rgb(0, 0, 0, 0.1);
+  height: var(--header-h);
+  background: #fff;
+  border-bottom: 1px solid rgb(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 2rem;
-}
-
-nav {
-  display: flex;
   gap: 1.5rem;
+  padding-left: 0.50rem;
+  padding-right: 1rem;
+  z-index: 300;
 }
 
-.nav-link {
-  font-weight: 500;
-  border-bottom: 2px solid transparent;
-  transition: border-bottom 0.15s ease-in;
+.hamburger-btn {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
 }
 
-.nav-link:hover {
-  border-bottom: 2px solid #303030;
+
+.hamburger-btn .bar {
+  width: 22px;
+  height: 2px;
+  border-radius: 999px;
+  background: #000;
+  transition: transform var(--transition),
+              opacity 0.2s ease,
+              width 0.2s ease;
 }
 
-.nav-link.active {
-  border-bottom: 2px solid #303030;
+.kyg-logo {
+  margin-top: 4px;
+}
+
+.hamburger-btn.is-open .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.is-open .bar:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.hamburger-btn.is-open .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
