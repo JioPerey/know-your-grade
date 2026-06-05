@@ -72,7 +72,7 @@ function validateInputPair(scoreInput, hpsInput, sectionName, errorElement) {
   if (hps <= 0) {
     return {
       valid: false,
-      error: `HPS for ${sectionName} must be greater than 0.`,
+      error: `Max Score for ${sectionName} must be greater than 0.`,
       errorElement
     };
   }
@@ -88,7 +88,7 @@ function validateInputPair(scoreInput, hpsInput, sectionName, errorElement) {
   if (score > hps) {
     return {
       valid: false,
-      error: `Score for ${sectionName} cannot exceed its HPS.`,
+      error: `Score for ${sectionName} cannot exceed its max score.`,
       errorElement
     };
   }

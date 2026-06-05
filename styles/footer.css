@@ -1,6 +1,8 @@
 footer {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  bottom: -1;
+  left: 0;
+  right: 0;
   height: 120px;
   background-color: #212529;
   color: #fff;
@@ -8,6 +10,7 @@ footer {
   align-items: center;
   justify-content: center;
 }
+
 footer .container {
   display: flex;
   flex-direction: column;
