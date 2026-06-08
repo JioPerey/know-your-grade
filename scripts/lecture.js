@@ -1,18 +1,15 @@
 const d = document;
 
-const lecExamSection = d.getElementById("lecExamSection");
+const lecQuizzesSection = d.getElementById("lecQuizzesSection");
 const arrowUpIcon = d.getElementById("arrowUpIcon");
 
-if (arrowUpIcon && lecExamSection) {
+if (arrowUpIcon && lecQuizzesSection) {
   arrowUpIcon.addEventListener("click", () => {
-    lecExamSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    lecQuizzesSection.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
 
 // Input Fields
-const lecExamScoreInput = d.getElementById("lecExamScoreInput");
-const lecExamHPSInput = d.getElementById("lecExamHPSInput");
-
 const quiz1ScoreInput = d.getElementById("quiz1ScoreInput");
 const quiz1HPSInput = d.getElementById("quiz1HPSInput");
 const quiz2ScoreInput = d.getElementById("quiz2ScoreInput");
@@ -24,23 +21,22 @@ const task1HPSInput = d.getElementById("task1HPSInput");
 const participationScoreInput = d.getElementById("participationScoreInput");
 const participationHPSInput = d.getElementById("participationHPSInput");
 
+const lecExamScoreInput = d.getElementById("lecExamScoreInput");
+const lecExamHPSInput = d.getElementById("lecExamHPSInput");
+
 const clearBtn = d.getElementById("clearBtn");
 const estimateLecGradeBtn = d.getElementById("estimateLecGradeBtn");
 
-const lecExamError = d.getElementById("lecExamError");
 const quizzesError = d.getElementById("quizzesError");
 const task1Error = d.getElementById("task1Error");
 const participationError = d.getElementById("participationError");
+const lecExamError = d.getElementById("lecExamError");
 
 // Buttons
 clearBtn.addEventListener("click", clearFields);
 estimateLecGradeBtn.addEventListener("click", estimateLecGrade);
 
 // Grade Breakdown Fields
-const lecExamScore = d.getElementById("lecExamScore");
-const lecExamHPS = d.getElementById("lecExamHPS");
-const lecExamWeightField = d.getElementById("lecExamWeightField");
-
 const quiz1Score = d.getElementById("quiz1Score");
 const quiz1HPS = d.getElementById("quiz1HPS");
 const quiz2Score = d.getElementById("quiz2Score");
@@ -55,9 +51,15 @@ const participationScore = d.getElementById("participationScore");
 const participationHPS = d.getElementById("participationHPS");
 const participationWeightField = d.getElementById("participationWeightField");
 
+const lecExamScore = d.getElementById("lecExamScore");
+const lecExamHPS = d.getElementById("lecExamHPS");
+const lecExamWeightField = d.getElementById("lecExamWeightField");
+
 const totalWeightedGradeField = d.getElementById("totalWeightedGradeField");
 
+const outputSection = d.getElementById("outputSection");
 const gradeBreakdownSection = d.getElementById("gradeBreakdownSection");
+
 const weightedGrade = d.getElementById("weightedGrade");
 const pointGrade = d.getElementById("pointGrade");
 const remarks = d.getElementById("remarks");
@@ -67,7 +69,7 @@ function clearAllErrors() {
 }
 
 function clearFields() {
-  gradeBreakdownSection.style.display = "none";
+  outputSection.style.display = "none"
   lecExamScoreInput.value = "";
   lecExamHPSInput.value = "";
   quiz1ScoreInput.value = "";
@@ -78,19 +80,12 @@ function clearFields() {
   task1HPSInput.value = "";
   participationScoreInput.value = "";
   participationHPSInput.value = "";
-  lecExamScoreInput.focus();
+  quiz1ScoreInput.focus();
   clearAllErrors();
 }
 
 function estimateLecGrade() {
   clearAllErrors();
-  gradeBreakdownSection.style.display = "none";
-
-  const lecExam = validateInputPair(lecExamScoreInput, lecExamHPSInput, "Lecture Exam", lecExamError);
-  if (!lecExam.valid) {
-    return showError(lecExam.errorElement, lecExam.error);
-  }
-
   const quiz1 = validateInputPair(quiz1ScoreInput, quiz1HPSInput, "Quiz 1", quizzesError);
   if (!quiz1.valid) {
     return showError(quiz1.errorElement, quiz1.error);
@@ -109,6 +104,11 @@ function estimateLecGrade() {
   const participation = validateInputPair(participationScoreInput, participationHPSInput, "Participation", participationError);
   if (!participation.valid) {
     return showError(participation.errorElement, participation.error);
+  }
+
+  const lecExam = validateInputPair(lecExamScoreInput, lecExamHPSInput, "Lecture Exam", lecExamError);
+  if (!lecExam.valid) {
+    return showError(lecExam.errorElement, lecExam.error);
   }
 
   const lecExamWeight = (lecExam.score / lecExam.hps) * 50;
@@ -142,7 +142,6 @@ function estimateLecGrade() {
 
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
-
-  gradeBreakdownSection.style.display = "block";
+  outputSection.style.display = "block";
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

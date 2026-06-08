@@ -1,29 +1,30 @@
 const d = document;
 
-const labExamSection = d.getElementById("labExamSection");
+const labQuizzesSection = d.getElementById("labQuizzesSection");
 const arrowUpIcon = d.getElementById("arrowUpIcon");
 
-if (arrowUpIcon && labExamSection) {
+if (arrowUpIcon && labQuizzesSection) {
   arrowUpIcon.addEventListener("click", () => {
-    labExamSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    labQuizzesSection.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 }
 
 // Input Fields
-const labExamScoreInput = d.getElementById("labExamScoreInput");
-const labExamHPSInput = d.getElementById("labExamHPSInput");
-const labExamError = d.getElementById("labExamError");
-
 const labQuiz1ScoreInput = d.getElementById("labQuiz1ScoreInput");
 const labQuiz1HPSInput = d.getElementById("labQuiz1HPSInput");
 const labQuiz2ScoreInput = d.getElementById("labQuiz2ScoreInput");
 const labQuiz2HPSInput = d.getElementById("labQuiz2HPSInput");
 const labQuizError = d.getElementById("labQuizError");
 
+const labExamScoreInput = d.getElementById("labExamScoreInput");
+const labExamHPSInput = d.getElementById("labExamHPSInput");
+const labExamError = d.getElementById("labExamError");
+
 const clearLabFieldsBtn = d.getElementById("clearLabFieldsBtn");
 const estimateLabGradeBtn = d.getElementById("estimateLabGradeBtn");
 
 // Grade Breakdown Fields
+const outputSection = d.getElementById("outputSection");
 const gradeBreakdownSection = d.getElementById("gradeBreakdownSection");
 const weightedGrade = d.getElementById("weightedGrade");
 const pointGrade = d.getElementById("pointGrade");
@@ -50,25 +51,20 @@ function clearLabErrors() {
 }
 
 function clearLabFields() {
-  gradeBreakdownSection.style.display = "none";
+  outputSection.style.display = "none";
   labExamScoreInput.value = "";
   labExamHPSInput.value = "";
   labQuiz1ScoreInput.value = "";
   labQuiz1HPSInput.value = "";
   labQuiz2ScoreInput.value = "";
   labQuiz2HPSInput.value = "";
-  labExamScoreInput.focus();
+  labQuiz1ScoreInput.focus();
   clearLabErrors();
 }
 
 function estimateLabGrade() {
   clearLabErrors();
-  gradeBreakdownSection.style.display = "none";
-
-  const labExam = validateInputPair(labExamScoreInput, labExamHPSInput, "Laboratory Exam", labExamError);
-  if (!labExam.valid) {
-    return showError(labExam.errorElement, labExam.error);
-  }
+  outputSection.style.display = "none";
 
   const labQuiz1 = validateInputPair(labQuiz1ScoreInput, labQuiz1HPSInput, "Lab Quiz 1", labQuizError);
   if (!labQuiz1.valid) {
@@ -78,6 +74,11 @@ function estimateLabGrade() {
   const labQuiz2 = validateInputPair(labQuiz2ScoreInput, labQuiz2HPSInput, "Lab Quiz 2", labQuizError);
   if (!labQuiz2.valid) {
     return showError(labQuiz2.errorElement, labQuiz2.error);
+  }
+
+  const labExam = validateInputPair(labExamScoreInput, labExamHPSInput, "Laboratory Exam", labExamError);
+  if (!labExam.valid) {
+    return showError(labExam.errorElement, labExam.error);
   }
 
   const labExamWeight = (labExam.score / labExam.hps) * 60;
@@ -102,6 +103,6 @@ function estimateLabGrade() {
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
 
-  gradeBreakdownSection.style.display = "block";
+  outputSection.style.display = "block";
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

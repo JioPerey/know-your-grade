@@ -56,10 +56,10 @@
     </header>
 
     <main> 
-      <div class="input-col">
+      <section class="input-section">
         <div class="input-first-col">
           <!-- Quizzes Section -->
-          <section class="quizzes-section">
+          <section  id="lecQuizzesSection" class="quizzes-section">
             <div class="heading">
               <h1>Lecture Quizzes</h1>
               <p class="component-weight">20%</p>
@@ -126,7 +126,7 @@
           </section>
 
           <!-- Lecture Exam Section -->
-          <section id="lecExamSection" class="lec-exam-section">
+          <section class="lec-exam-section">
             <div class="heading">
               <h1>Lecture Exam</h1>
               <p class="component-weight">50%</p>
@@ -154,174 +154,176 @@
             </button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <section class="output-col">
-        <!-- Grade Breakdown Sections -->
-        <section id="gradeBreakdownSection" class="grade-breakdown-section">
-          <h1>Grade Breakdown</h1>
-          <div class="card">
-            <div class="computed-grade-container">
-              <div class="weighted-grade-container">
-                <p id="weightedGrade" class="weighted-grade">
-                </p>
-                <p class="label">
-                  Weighted Grade
-                </p>
+      <section id="outputSection" class="output-section">
+        <div class="grid-md-2">
+          <!-- Grade Breakdown Sections -->
+          <section id="gradeBreakdownSection" class="grade-breakdown-section">
+            <h1>Grade Breakdown</h1>
+            <div class="card">
+              <div class="computed-grade-container">
+                <div class="weighted-grade-container">
+                  <p id="weightedGrade" class="weighted-grade">
+                  </p>
+                  <p class="label">
+                    Weighted Grade
+                  </p>
+                </div>
+                <div class="point-grade-container">
+                  <p id="pointGrade" class="point-grade">
+                    --
+                  </p>
+                  <p id="remarks" class="remarks">
+                    --
+                  </p>
+                </div>
               </div>
-              <div class="point-grade-container">
-                <p id="pointGrade" class="point-grade">
-                  --
-                </p>
-                <p id="remarks" class="remarks">
-                  --
-                </p>
-              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Score</th>
+                    <th>Percentage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="assesment-title">Lecture Exam</td>
+                    <td class="score-cell">
+                      <span id="lecExamScore" class="student-score">--</span>
+                      / <span id="lecExamHPS">--</span>
+                    </td>
+                    <td id="lecExamWeightField" class="assessment-item-weight">--</td>
+                  </tr>
+                  <tr class="quiz-group-row">
+                    <td class="assesment-title">Quizzes</td>
+                    <td></td>
+                    <td id="quizzesWeightField" class="assessment-item-weight">--</td>
+                  </tr>
+                  <tr class="quiz-child-row">
+                    <td class="assesment-title quiz-child-title">Quiz 1</td>
+                    <td class="score-cell">
+                      <span id="quiz1Score" class="student-score">--</span>
+                      / <span id="quiz1HPS">--</span>
+                    </td>
+                    <td></td>
+                  </tr>
+                  <tr class="quiz-child-row quiz-child-last">
+                    <td class="assesment-title quiz-child-title">Quiz 2</td>
+                    <td class="score-cell">
+                      <span id="quiz2Score" class="student-score">--</span>
+                      / <span id="quiz2HPS">--</span>
+                    </td>
+                    <td></td>
+                  </tr>
+    
+                  <tr>
+                    <td class="assesment-title">Task 1</td>
+                    <td class="score-cell">
+                      <span id="task1Score" class="student-score">--</span>
+                      / <span id="task1HPS">--</span>
+                    </td>
+                    <td id="tasksWeightField" class="assessment-item-weight">--</td>
+                  </tr>
+                  <tr>
+                    <td class="assesment-title">Participation</td>
+                    <td class="score-cell">
+                      <span id="participationScore" class="student-score">--</span>
+                      / <span id="participationHPS">--</span>
+                    </td>
+                    <td id="participationWeightField" class="assessment-item-weight">--</td>
+                  </tr>
+                  <tr>
+                    <td class="grade-total">Total</td>
+                    <td></td>
+                    <td id="totalWeightedGradeField" class="total-weighted-grade">--</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Component</th>
-                  <th>Score</th>
-                  <th>Percentage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="assesment-title">Lecture Exam</td>
-                  <td class="score-cell">
-                    <span id="lecExamScore" class="student-score">--</span>
-                    / <span id="lecExamHPS">--</span>
-                  </td>
-                  <td id="lecExamWeightField" class="assessment-item-weight">--</td>
-                </tr>
-                <tr class="quiz-group-row">
-                  <td class="assesment-title">Quizzes</td>
-                  <td></td>
-                  <td id="quizzesWeightField" class="assessment-item-weight">--</td>
-                </tr>
-                <tr class="quiz-child-row">
-                  <td class="assesment-title quiz-child-title">Quiz 1</td>
-                  <td class="score-cell">
-                    <span id="quiz1Score" class="student-score">--</span>
-                    / <span id="quiz1HPS">--</span>
-                  </td>
-                  <td></td>
-                </tr>
-                <tr class="quiz-child-row quiz-child-last">
-                  <td class="assesment-title quiz-child-title">Quiz 2</td>
-                  <td class="score-cell">
-                    <span id="quiz2Score" class="student-score">--</span>
-                    / <span id="quiz2HPS">--</span>
-                  </td>
-                  <td></td>
-                </tr>
-  
-                <tr>
-                  <td class="assesment-title">Task 1</td>
-                  <td class="score-cell">
-                    <span id="task1Score" class="student-score">--</span>
-                    / <span id="task1HPS">--</span>
-                  </td>
-                  <td id="tasksWeightField" class="assessment-item-weight">--</td>
-                </tr>
-                <tr>
-                  <td class="assesment-title">Participation</td>
-                  <td class="score-cell">
-                    <span id="participationScore" class="student-score">--</span>
-                    / <span id="participationHPS">--</span>
-                  </td>
-                  <td id="participationWeightField" class="assessment-item-weight">--</td>
-                </tr>
-                <tr>
-                  <td class="grade-total">Total</td>
-                  <td></td>
-                  <td id="totalWeightedGradeField" class="total-weighted-grade">--</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-  
-        <!-- Grading System Section -->
-        <section class="grading-system-section">
-          <h1>Grading System</h1>
-          <div class="card">
-            <table>     
-              <thead>
-                <tr>
-                  <th>Grade Range</th>
-                  <th>Point Grade</th>
-                  <th>Remarks</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>100 - 96</td>
-                  <td>1.00</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>95 - 92</td>
-                  <td>1.25</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>91 - 88</td>
-                  <td>1.50</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>87 - 84</td>
-                  <td>1.75</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>83 - 80</td>
-                  <td>2.00</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>79 - 75</td>
-                  <td>2.25</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>74 - 70</td>
-                  <td>2.50</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>69 - 65</td>
-                  <td>2.75</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr>
-                  <td>64 - 60</td>
-                  <td>3.00</td>
-                  <td>PASSED</td>
-                </tr>
-                <tr class="failed-row">
-                  <td>59 - 0</td>
-                  <td>5.00</td>
-                  <td>FAILED</td>
-                </tr>
-                <tr class="muted-row">
-                  <td colspan="2">Incomplete</td>
-                  <td>INC</td>
-                </tr>
-                <tr class="muted-row">
-                  <td colspan="2">Officially Dropped</td>
-                  <td>OD</td>
-                </tr>
-                <tr class="muted-row">
-                  <td colspan="2">Unofficially Dropped</td>
-                  <td>UD</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+          </section>
+    
+          <!-- Grading System Section -->
+          <section class="grading-system-section">
+            <h1>Grading System</h1>
+            <div class="card">
+              <table>     
+                <thead>
+                  <tr>
+                    <th>Grade Range</th>
+                    <th>Point Grade</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>100 - 96</td>
+                    <td>1.00</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>95 - 92</td>
+                    <td>1.25</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>91 - 88</td>
+                    <td>1.50</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>87 - 84</td>
+                    <td>1.75</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>83 - 80</td>
+                    <td>2.00</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>79 - 75</td>
+                    <td>2.25</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>74 - 70</td>
+                    <td>2.50</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>69 - 65</td>
+                    <td>2.75</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr>
+                    <td>64 - 60</td>
+                    <td>3.00</td>
+                    <td>PASSED</td>
+                  </tr>
+                  <tr class="failed-row">
+                    <td>59 - 0</td>
+                    <td>5.00</td>
+                    <td>FAILED</td>
+                  </tr>
+                  <tr class="muted-row">
+                    <td colspan="2">Incomplete</td>
+                    <td>INC</td>
+                  </tr>
+                  <tr class="muted-row">
+                    <td colspan="2">Officially Dropped</td>
+                    <td>OD</td>
+                  </tr>
+                  <tr class="muted-row">
+                    <td colspan="2">Unofficially Dropped</td>
+                    <td>UD</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
       </section>
     </main>
     

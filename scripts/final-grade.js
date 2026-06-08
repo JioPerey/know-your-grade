@@ -5,7 +5,10 @@ const arrowUpIcon = d.getElementById("arrowUpIcon");
 
 if (arrowUpIcon && finalGradeSection) {
   arrowUpIcon.addEventListener("click", () => {
-    finalGradeSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    finalGradeSection.scrollIntoView({
+      behavior: "smooth",
+      block: "center" 
+    });
   });
 }
 
@@ -19,6 +22,7 @@ const clearFinalGradeFieldsBtn = d.getElementById("clearFinalGradeFieldsBtn");
 const estimateFinalGradeBtn = d.getElementById("estimateFinalGradeBtn");
 
 // Grade Breakdown Fields
+const outputSection = d.getElementById("outputSection");
 const gradeBreakdownSection = d.getElementById("gradeBreakdownSection");
 const weightedGrade = d.getElementById("weightedGrade");
 const pointGrade = d.getElementById("pointGrade");
@@ -68,7 +72,7 @@ function clearFinalGradeErrors() {
 }
 
 function clearFinalGradeFields() {
-  gradeBreakdownSection.style.display = "none";
+  outputSection.style.display = "none";
   lecGradeInput.value = "";
   labGradeInput.value = "";
   lecGradeInput.focus();
@@ -77,7 +81,7 @@ function clearFinalGradeFields() {
 
 function estimateFinalGrade() {
   clearFinalGradeErrors();
-  gradeBreakdownSection.style.display = "none";
+  outputSection.style.display = "none";
 
   const lec = validateGradeInput(lecGradeInput, "Lecture");
   if (!lec.valid) {
@@ -107,6 +111,9 @@ function estimateFinalGrade() {
   pointGrade.textContent = getGradeEquivalent(total);
   remarks.textContent = getGradeRemarks(remarks, total);
 
-  gradeBreakdownSection.style.display = "block";
-  gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
+  outputSection.style.display = "block";
+  gradeBreakdownSection.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }

@@ -6,6 +6,7 @@
 
 :root {
   --header-h: 64px;
+  --footer-h: 120px;
   --sidebar-collapsed-w: 64px;
   --sidebar-expanded-w: 240px;
   --transition: 0.3s ease;
@@ -33,6 +34,7 @@ body {
   background-color: #f5f5f5;
   padding: 0 1rem;
   padding-top: calc(var(--header-h) + 16px);
+  padding-bottom: calc(var(--footer-h) + 16px);
   transition: padding var(--transition);
 }
 
@@ -262,10 +264,6 @@ tbody tr:last-child td {
   text-align: right;
 }
 
-.grade-breakdown-section {
-  display: none;
-}
-
 .failed {
   background-color: #DC3545;
 }
@@ -315,16 +313,20 @@ tbody tr:last-child td {
   padding-left: 1.5rem;
 }
 
-.input-col {
+.input-section {
   display: grid;
   grid-template-columns: 1fr;
   column-gap: 1.5rem;
 }
 
-.output-col {
+.grid-md-2 {
   display: grid;
-  column-gap: 1.5rem;
   grid-template-columns: 1fr;
+  column-gap: 1.5rem;
+}
+
+.output-section {
+  display: none;
 }
 
 section {
@@ -333,13 +335,13 @@ section {
 
 
 @media (min-width: 768px) {
-  .input-col {
+  .input-section {
     grid-template-columns: repeat(2, 1fr);
     
     align-items: start;
   }
   
-  .output-col {
+  .grid-md-2 {
     grid-template-columns: repeat(2, 1fr);
     align-items: start;
   }
