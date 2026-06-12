@@ -4,8 +4,8 @@ header {
   left: 0;
   right: 0;
   height: var(--header-h);
-  background: #fff;
-  border-bottom: 1px solid rgb(0, 0, 0, 0.15);
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   gap: 1.5rem;
@@ -32,14 +32,14 @@ header {
   width: 22px;
   height: 2px;
   border-radius: 999px;
-  background: #000;
+  background: var(--text-primary);
   transition: transform var(--transition),
               opacity 0.2s ease,
               width 0.2s ease;
 }
 
 .kyg-logo {
-  margin-top: 4px;
+  margin-top: 0.75rem;
 }
 
 .hamburger-btn.is-open .bar:nth-child(1) {

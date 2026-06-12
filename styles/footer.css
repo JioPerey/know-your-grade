@@ -4,11 +4,16 @@ footer {
   left: 0;
   right: 0;
   height: var(--footer-h);
-  background-color: #212529;
-  color: #fff;
+  background-color: var(--bg-footer);
+  border-top: 1px solid var(--border-color);
+  color: var(--footer-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+footer .container .footer-title {
+  color: var(--footer-text);
 }
 
 footer .container {
@@ -27,10 +32,6 @@ footer .container p {
   font-family: 'UnifrakturMaguntia', 'Poppins', Arial, sans-serif;
   color: #2ECC71;
   font-size: 18px;
-}
-
-.developer-name {
-  font-weight: 500;
 }
 
 .arrow-up-icon {

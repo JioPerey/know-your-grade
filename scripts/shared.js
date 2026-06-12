@@ -161,6 +161,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 
     
   });
-}, { threshold: 0.25});
+}, { threshold: 0.15});
 
 document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
