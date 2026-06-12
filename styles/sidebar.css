@@ -32,7 +32,7 @@
 nav {
   display: flex;
   flex-direction: column;
-  padding: 0.50rem;
+  padding: 0.35rem;
 }
 
 .nav-link {
@@ -54,7 +54,6 @@ nav {
 .nav-icon-container {
   width: 24px;
   height: 24px;
-  margin-right: 0.50rem;
   flex-shrink: 0;
 }
 
@@ -64,10 +63,11 @@ nav {
 }
 
 .nav-label {
+  font-size: 1rem;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
-  transition: opacity var(--transition);
+  transition: font-size var(--transition);
 }
 
 @media (max-width: 767px) {
@@ -80,6 +80,10 @@ nav {
   .sidebar.sidebar-open {
     transform: translateX(0);
     box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.15);
+  }
+
+  .nav-icon-container {
+    margin-right: 0.75rem;
   }
 
   .sidebar-backdrop {
@@ -99,14 +103,27 @@ nav {
     transition: width var(--transition), box-shadow var(--transition);
     box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.15);
   }
-  
-  .sidebar:not(.sidebar-open) .nav-label {
-    opacity: 0;
-    pointer-events: none;
+
+  .sidebar:not(.sidebar-open) .nav-link {
+    flex-direction: column;
+    justify-content: center;
   }
 
   .sidebar:not(.sidebar-open) .nav-icon-container {
-    margin-left: 2px;
+    margin-right: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar:not(.sidebar-open) .nav-label {
+    font-size: 10px;
+  }
+
+  .sidebar.sidebar-open .nav-link {
+    flex-direction: row;
+  }
+
+  .sidebar.sidebar-open .nav-icon-container {
+    margin-right: 0.75rem;
   }
 
   .sidebar-backdrop {
@@ -131,13 +148,26 @@ nav {
     box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.15);
   }
 
-  .sidebar:not(.sidebar-open) .nav-label {
-    opacity: 0;
-    pointer-events: none;
+  .sidebar:not(.sidebar-open) .nav-link {
+    flex-direction: column;
+    justify-content: center;
   }
 
   .sidebar:not(.sidebar-open) .nav-icon-container {
-    margin-left: 2px;
+    margin-right: 0;
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar:not(.sidebar-open) .nav-label {
+    font-size: 10px;
+  }
+
+  .sidebar.sidebar-open .nav-link {
+    flex-direction: row;
+  }
+
+  .sidebar.sidebar-open .nav-icon-container {
+    margin-right: 0.75rem;
   }
 
   .sidebar-backdrop {

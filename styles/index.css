@@ -5,9 +5,9 @@
 }
 
 :root {
-  --header-h: 64px;
+  --header-h: 56px;
   --footer-h: 120px;
-  --sidebar-collapsed-w: 64px;
+  --sidebar-collapsed-w: 72px;
   --sidebar-expanded-w: 240px;
   --transition: 0.3s ease;
 }
