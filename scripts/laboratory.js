@@ -51,7 +51,7 @@ function clearLabErrors() {
 }
 
 function clearLabFields() {
-  outputSection.style.display = "none";
+  outputSection.classList.remove("is-visible");
   labExamScoreInput.value = "";
   labExamHPSInput.value = "";
   labQuiz1ScoreInput.value = "";
@@ -64,7 +64,7 @@ function clearLabFields() {
 
 function estimateLabGrade() {
   clearLabErrors();
-  outputSection.style.display = "none";
+  outputSection.classList.remove("is-visible");
 
   const labQuiz1 = validateInputPair(labQuiz1ScoreInput, labQuiz1HPSInput, "Lab Quiz 1", labQuizError);
   if (!labQuiz1.valid) {
@@ -103,6 +103,6 @@ function estimateLabGrade() {
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
 
-  outputSection.style.display = "block";
+   outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

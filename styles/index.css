@@ -133,7 +133,7 @@ button {
   cursor: pointer;
   border: none;
   border-radius: 6px;
-  transition: all 0.15s,
+  transition: all 0.15s;
 }
 
 .clear-btn {
@@ -325,14 +325,9 @@ tbody tr:last-child td {
   column-gap: 1.5rem;
 }
 
-.output-section {
-  display: none;
-}
-
 section {
   margin-bottom: 1rem;
 }
-
 
 @media (min-width: 768px) {
   .input-section {
@@ -345,4 +340,55 @@ section {
     grid-template-columns: repeat(2, 1fr);
     align-items: start;
   }
+}
+
+/* Scroll Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s ease 0.15s, 
+    transform 0.5s ease 0.15s;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.output-section {
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
+  overflow: clip;
+  transform: translateY(24px);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s linear 0.4s,
+    max-height 0s linear 0.4s,
+    overflow 0s linear 0.4s;
+}
+
+.output-section.is-visible {
+  opacity: 1;
+  visibility: visible;
+  max-height: 5000px;
+  overflow: visible;
+  transform: translateY(0);
+  transition: 
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0.3s linear,
+    max-height 0.4s linear,
+    overflow 0.4s linear;
+}
+
+.input-second-col.reveal,
+.grading-system-section.reveal {
+  transition-delay: 0.3s;
+}
+
+.grading-system-section {
+  transition-delay: 0.3s;
 }

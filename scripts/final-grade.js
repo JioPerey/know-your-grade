@@ -72,7 +72,7 @@ function clearFinalGradeErrors() {
 }
 
 function clearFinalGradeFields() {
-  outputSection.style.display = "none";
+  outputSection.classList.remove("is-visible");
   lecGradeInput.value = "";
   labGradeInput.value = "";
   lecGradeInput.focus();
@@ -81,7 +81,7 @@ function clearFinalGradeFields() {
 
 function estimateFinalGrade() {
   clearFinalGradeErrors();
-  outputSection.style.display = "none";
+  outputSection.classList.remove("is-visible");
 
   const lec = validateGradeInput(lecGradeInput, "Lecture");
   if (!lec.valid) {
@@ -111,7 +111,7 @@ function estimateFinalGrade() {
   pointGrade.textContent = getGradeEquivalent(total);
   remarks.textContent = getGradeRemarks(remarks, total);
 
-  outputSection.style.display = "block";
+  outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({
     behavior: "smooth",
     block: "center"

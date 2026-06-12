@@ -69,7 +69,7 @@ function clearAllErrors() {
 }
 
 function clearFields() {
-  outputSection.style.display = "none"
+  outputSection.classList.remove("is-visible");
   lecExamScoreInput.value = "";
   lecExamHPSInput.value = "";
   quiz1ScoreInput.value = "";
@@ -86,6 +86,8 @@ function clearFields() {
 
 function estimateLecGrade() {
   clearAllErrors();
+  outputSection.classList.remove("is-visible");
+
   const quiz1 = validateInputPair(quiz1ScoreInput, quiz1HPSInput, "Quiz 1", quizzesError);
   if (!quiz1.valid) {
     return showError(quiz1.errorElement, quiz1.error);
@@ -142,6 +144,6 @@ function estimateLecGrade() {
 
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
-  outputSection.style.display = "block";
+  outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }
