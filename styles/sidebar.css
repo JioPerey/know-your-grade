@@ -25,7 +25,7 @@
   overflow: hidden;
   z-index: 200;
   transition: transform 0.3s ease, 
-              width 0.3s ease 
+              width 0.3s ease;
 }
 
 nav {

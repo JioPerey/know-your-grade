@@ -268,16 +268,19 @@ thead th {
   border-top: 3px solid var(--border-color);
   border-bottom: 3px solid var(--border-color);
   font-size: 18px;
+  transition: border-color 0.4s ease,;
 }
 
 tbody td {
   padding: 0.5rem 0;
   border-bottom: 2px solid var(--border-color);
+  transition: border-color 0.4s ease,;
 }
 
 tbody tr:last-child td {
   border-bottom: none;
   border-top: 3px solid var(--border-color);
+  transition: border-color 0.4s ease,;
 }
 
 .score-cell {
@@ -436,54 +439,6 @@ section {
 }
 
 /* Theme Toggle */
-.theme-toggle-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background-color: transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease;
-  flex-shrink: 0;
-}
- 
-.theme-toggle-btn:hover {
-  background-color: var(--border-color);
-}
- 
-.theme-toggle-btn:active {
-  opacity: 0.7;
-}
- 
-.theme-icon {
-  width: 20px;
-  height: 20px;
-  pointer-events: none;
-}
- 
-.theme-icon-sun { 
-  display: none; 
-}
-
-.theme-icon-moon {
-  display: block;
-}
- 
-body.is-dark-theme .theme-icon--sun  {
-  display: block;
-}
-body.is-dark-theme .theme-icon--moon {
-  display: none;
-}
- 
 body {
   transition:
     padding 0.4s ease,
@@ -493,6 +448,7 @@ body {
  
 .card,
 aside,
+.sidebar
 header,
 input,
 button,
