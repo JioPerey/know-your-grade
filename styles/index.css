@@ -20,6 +20,8 @@
   --error-text: #991B1B;
   --footer-text: #F4F1EA;
   --footer-text-muted: #A6A39C;
+  --nav-link-hover: rgba(0, 0, 0, 0.08);
+  --nav-link-active: rgba(0, 0, 0, 0.15);
   --header-h: 56px;
   --footer-h: 120px;
   --sidebar-collapsed-w: 72px;
@@ -38,6 +40,8 @@
   --error-bg: #3A2620;
   --error-border: #6B4136;
   --error-text: #E8A99A;
+  --nav-link-hover: rgba(255, 255, 255, 0.08);
+  --nav-link-active: rgba(255, 255, 255, 0.15);
   color-scheme: dark;
 }
 

@@ -43,11 +43,11 @@ nav {
 }
 
 .nav-link:hover {
-  background-color: rgba(0, 0, 0, 0.08);
+  background-color: var(--nav-link-hover);
 }
 
 .nav-link.active {
-  background-color: rgba(0, 0, 0, 0.15);
+  background-color:  var(--nav-link-active);
 }
 
 .nav-icon-container {
