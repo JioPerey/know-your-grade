@@ -24,9 +24,8 @@
   background: var(--bg-page);
   overflow: hidden;
   z-index: 200;
-  transition: transform var(--transition), 
-              width var(--transition), 
-              box-shadow var(--transition);
+  transition: transform 0.3s ease, 
+              width 0.3s ease 
 }
 
 nav {

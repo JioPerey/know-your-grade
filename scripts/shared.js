@@ -152,6 +152,7 @@ function getGradeRemarks(remarksElement, estimatedGrade) {
   return "FAILED";
 }
 
+// Scroll Animation Observer
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -164,3 +165,25 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15});
 
 document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+// Theme toggle function
+(function () {
+  const THEME_KEY = "kyg-preferred-theme";
+  const root = document.documentElement;
+  const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+  if (!themeToggleBtn) return;
+
+  function syncToggleUI() {
+    const isDark = root.classList.contains("is-dark-theme");
+    themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  syncToggleUI();
+
+  themeToggleBtn.addEventListener("click", () => {
+    root.classList.toggle("is-dark-theme");
+    localStorage.setItem(THEME_KEY, root.classList.contains("is-dark-theme") ? "dark" : "light");
+    syncToggleUI();
+  });
+})();

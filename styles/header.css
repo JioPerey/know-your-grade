@@ -8,10 +8,16 @@ header {
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding-left: 0.50rem;
-  padding-right: 1rem;
+  justify-content: space-between;
+  padding: 0 2rem 0rem 0.80rem;
   z-index: 300;
+}
+
+
+header .left-section {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;  
 }
 
 .hamburger-btn {

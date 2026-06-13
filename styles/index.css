@@ -27,10 +27,10 @@
   --transition: 0.3s ease;
 }
 
-body.is-dark-theme {
-  --bg-page: #262624;  
+:root.is-dark-theme {
+  --bg-page: #262624;
   --bg-card: #30302E;
-  --bg-input: #1B1A18; 
+  --bg-input: #1B1A18;
   --bg-footer: #262624;
   --border-color: #44423D;
   --text-primary: #F4F1EA;
@@ -39,6 +39,14 @@ body.is-dark-theme {
   --error-border: #6B4136;
   --error-text: #E8A99A;
   color-scheme: dark;
+}
+
+:root.is-dark-theme .theme-icon-sun  {
+  display: block;
+}
+
+:root.is-dark-theme .theme-icon-moon {
+  display: none;
 }
 
 img{
@@ -64,7 +72,6 @@ body {
   padding: 0 1rem;
   padding-top: calc(var(--header-h) + 16px);
   padding-bottom: calc(var(--footer-h) + 16px);
-  transition: padding var(--transition);
 }
 
 input, button, textarea, select {
@@ -422,5 +429,73 @@ section {
 
 .grading-system-section {
   transition-delay: 0.3s;
+}
+
+/* Theme Toggle */
+.theme-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  flex-shrink: 0;
+}
+ 
+.theme-toggle-btn:hover {
+  background-color: var(--border-color);
+}
+ 
+.theme-toggle-btn:active {
+  opacity: 0.7;
+}
+ 
+.theme-icon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+ 
+.theme-icon-sun { 
+  display: none; 
+}
+
+.theme-icon-moon {
+  display: block;
+}
+ 
+body.is-dark-theme .theme-icon--sun  {
+  display: block;
+}
+body.is-dark-theme .theme-icon--moon {
+  display: none;
+}
+ 
+body {
+  transition:
+    padding 0.4s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+ 
+.card,
+aside,
+header,
+input,
+button,
+footer {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease;
 }
 
