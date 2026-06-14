@@ -1,11 +1,16 @@
+const GRADE_WEIGHTS = Object.freeze({
+  LECTURE: 0.60,
+  LABORATORY: 0.40
+});
+
 const d = document;
 
-const finalGradeSection = d.getElementById("finalGradeSection");
+const termGradeSection = d.getElementById("termGradeSection");
 const arrowUpIcon = d.getElementById("arrowUpIcon");
 
-if (arrowUpIcon && finalGradeSection) {
+if (arrowUpIcon && termGradeSection) {
   arrowUpIcon.addEventListener("click", () => {
-    finalGradeSection.scrollIntoView({
+    termGradeSection.scrollIntoView({
       behavior: "smooth",
       block: "center" 
     });
@@ -15,11 +20,11 @@ if (arrowUpIcon && finalGradeSection) {
 // Input Fields
 const lecGradeInput = d.getElementById("lecGradeInput");
 const labGradeInput = d.getElementById("labGradeInput");
-const finalGradeError = d.getElementById("finalGradeError");
+const termGradeError = d.getElementById("termGradeError");
 
 // Buttons
-const clearFinalGradeFieldsBtn = d.getElementById("clearFinalGradeFieldsBtn");
-const estimateFinalGradeBtn = d.getElementById("estimateFinalGradeBtn");
+const clearTermGradeFieldsBtn = d.getElementById("clearTermGradeFieldsBtn");
+const estimateTermGradeBtn = d.getElementById("estimateTermGradeBtn");
 
 // Grade Breakdown Fields
 const outputSection = d.getElementById("outputSection");
@@ -34,67 +39,40 @@ const labGradeField = d.getElementById("labGradeField");
 const labGradeWeightField = d.getElementById("labGradeWeightField");
 const totalWeightedGradeField = d.getElementById("totalWeightedGradeField");
 
-clearFinalGradeFieldsBtn.addEventListener("click", clearFinalGradeFields);
-estimateFinalGradeBtn.addEventListener("click", estimateFinalGrade);
+// Grading System Section
+const gradingSystemSection = d.getElementById("termGradingSystem");
 
-function validateGradeInput(input, label) {
-  const value = input.valueAsNumber;
+clearTermGradeFieldsBtn.addEventListener("click", clearTermGradeFields);
+estimateTermGradeBtn.addEventListener("click", estimateTermGrade);
 
-  if (Number.isNaN(value)) {
-    return { 
-      valid: false, 
-      error: `Please enter your ${label} grade.`
-    };
-  }
-
-  if (value < 0) {
-    return {
-      valid: false,
-      error: `${label} grade cannot be negative.`
-    };
-  }
-
-  if (value > 100) {
-    return {
-      valid: false,
-      error: `${label} grade cannot exceed 100.`
-    };
-  }
-
-  return {
-    valid: true,
-    value 
-  };
+function clearTermGradeErrors() {
+  hideError(termGradeError);
 }
 
-function clearFinalGradeErrors() {
-  hideError(finalGradeError);
-}
-
-function clearFinalGradeFields() {
+function clearTermGradeFields() {
   outputSection.classList.remove("is-visible");
   lecGradeInput.value = "";
   labGradeInput.value = "";
   lecGradeInput.focus();
-  clearFinalGradeErrors();
+  clearTermGradeErrors();
 }
 
-function estimateFinalGrade() {
-  clearFinalGradeErrors();
+function estimateTermGrade() {
+  clearTermGradeErrors();
   outputSection.classList.remove("is-visible");
 
   const lec = validateGradeInput(lecGradeInput, "Lecture");
   if (!lec.valid) {
-    return showError(finalGradeError, lec.error);
+    return showError(termGradeError, lec.error);
   }
 
   const lab = validateGradeInput(labGradeInput, "Laboratory");
   if (!lab.valid) {
-    return showError(finalGradeError, lab.error);
+    return showError(termGradeError, lab.error);
   }
 
-  const lecWeighted = lec.value * 0.60;
-  const labWeighted = lab.value * 0.40;
+  const lecWeighted = lec.value * GRADE_WEIGHTS.LECTURE;
+  const labWeighted = lab.value * GRADE_WEIGHTS.LABORATORY;
   const total = lecWeighted + labWeighted;
 
   remarks.classList.remove("failed");
@@ -110,7 +88,7 @@ function estimateFinalGrade() {
 
   pointGrade.textContent = getGradeEquivalent(total);
   remarks.textContent = getGradeRemarks(remarks, total);
-
+  renderGradingSystem(gradingSystemSection);
   outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({
     behavior: "smooth",

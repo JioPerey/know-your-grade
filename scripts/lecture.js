@@ -1,3 +1,10 @@
+const GRADE_WEIGHTS = Object.freeze({
+  LEC_EXAM: 0.50,
+  QUIZZES: 0.20,
+  TASKS: 0.20,
+  PARTICIPATION: 0.10
+});
+
 const d = document;
 
 const lecQuizzesSection = d.getElementById("lecQuizzesSection");
@@ -57,6 +64,9 @@ const lecExamWeightField = d.getElementById("lecExamWeightField");
 
 const totalWeightedGradeField = d.getElementById("totalWeightedGradeField");
 
+// Grading System Section
+const gradingSystemSection = d.getElementById("lecGradingSystem");
+
 const outputSection = d.getElementById("outputSection");
 const gradeBreakdownSection = d.getElementById("gradeBreakdownSection");
 
@@ -113,10 +123,10 @@ function estimateLecGrade() {
     return showError(lecExam.errorElement, lecExam.error);
   }
 
-  const lecExamWeight = (lecExam.score / lecExam.hps) * 50;
-  const quizzesWeight = ((quiz1.score + quiz2.score) / (quiz1.hps + quiz2.hps)) * 20;
-  const tasksWeight = (task1.score / task1.hps) * 20;
-  const participationWeight = (participation.score / participation.hps) * 10;
+  const lecExamWeight = (lecExam.score / lecExam.hps) * (GRADE_WEIGHTS.LEC_EXAM * 100);
+  const quizzesWeight = ((quiz1.score + quiz2.score) / (quiz1.hps + quiz2.hps)) * (GRADE_WEIGHTS.QUIZZES * 100);
+  const tasksWeight = (task1.score / task1.hps) * (GRADE_WEIGHTS.TASKS * 100);
+  const participationWeight = (participation.score / participation.hps) * (GRADE_WEIGHTS.PARTICIPATION * 100);
   const totalWeightedGrade = lecExamWeight + quizzesWeight + tasksWeight + participationWeight;
 
   remarks.classList.remove("failed");
@@ -144,6 +154,7 @@ function estimateLecGrade() {
 
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
+  renderGradingSystem(gradingSystemSection);
   outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

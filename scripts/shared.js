@@ -152,6 +152,118 @@ function getGradeRemarks(remarksElement, estimatedGrade) {
   return "FAILED";
 }
 
+function validateGradeInput(input, label) {
+  const value = input.valueAsNumber;
+
+  if (Number.isNaN(value)) {
+    return { 
+      valid: false, 
+      error: `Please enter your ${label} grade.`
+    };
+  }
+
+  if (value < 0) {
+    return {
+      valid: false,
+      error: `${label} grade cannot be negative.`
+    };
+  }
+
+  if (value > 100) {
+    return {
+      valid: false,
+      error: `${label} grade cannot exceed 100.`
+    };
+  }
+
+  return {
+    valid: true,
+    value 
+  };
+}
+
+function renderGradingSystem(gradingSystemSection) {
+  gradingSystemSection.innerHTML = 
+  ` 
+    <h1>Grading System</h1>
+    <div class="card">
+      <table>     
+        <thead>
+          <tr>
+            <th>Grade Range</th>
+            <th>Point Grade</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>100 - 96</td>
+            <td>1.00</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>95 - 92</td>
+            <td>1.25</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>91 - 88</td>
+            <td>1.50</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>87 - 84</td>
+            <td>1.75</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>83 - 80</td>
+            <td>2.00</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>79 - 75</td>
+            <td>2.25</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>74 - 70</td>
+            <td>2.50</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>69 - 65</td>
+            <td>2.75</td>
+            <td>PASSED</td>
+          </tr>
+          <tr>
+            <td>64 - 60</td>
+            <td>3.00</td>
+            <td>PASSED</td>
+          </tr>
+          <tr class="failed-row">
+            <td>59 - 0</td>
+            <td>5.00</td>
+            <td>FAILED</td>
+          </tr>
+          <tr class="muted-row">
+            <td colspan="2">Incomplete</td>
+            <td>INC</td>
+          </tr>
+          <tr class="muted-row">
+            <td colspan="2">Officially Dropped</td>
+            <td>OD</td>
+          </tr>
+          <tr class="muted-row">
+            <td colspan="2">Unofficially Dropped</td>
+            <td>UD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `
+}
+
 // Scroll Animation Observer
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -159,8 +271,6 @@ const revealObserver = new IntersectionObserver((entries) => {
       entry.target.classList.add("is-visible");
       revealObserver.unobserve(entry.target);
     }
-
-    
   });
 }, { threshold: 0.10});
 

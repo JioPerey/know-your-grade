@@ -1,3 +1,8 @@
+const GRADE_WEIGHTS = Object.freeze({
+  LAB_EXCERCISES: 0.40,
+  LAB_EXAM: 0.60
+});
+
 const d = document;
 
 const labQuizzesSection = d.getElementById("labQuizzesSection");
@@ -42,6 +47,9 @@ const labExercisesWeightField = d.getElementById("labExercisesWeightField");
 
 const totalWeightedGradeField = d.getElementById("totalWeightedGradeField");
 
+// Grading System Section
+const gradingSystemSection = d.getElementById("labGradingSystem");
+
 // Buttons
 clearLabFieldsBtn.addEventListener("click", clearLabFields);
 estimateLabGradeBtn.addEventListener("click", estimateLabGrade);
@@ -81,8 +89,8 @@ function estimateLabGrade() {
     return showError(labExam.errorElement, labExam.error);
   }
 
-  const labExamWeight = (labExam.score / labExam.hps) * 60;
-  const labExercisesWeight = ((labQuiz1.score + labQuiz2.score) / (labQuiz1.hps + labQuiz2.hps)) * 40;
+  const labExamWeight = (labExam.score / labExam.hps) * (GRADE_WEIGHTS.LAB_EXAM * 100);
+  const labExercisesWeight = ((labQuiz1.score + labQuiz2.score) / (labQuiz1.hps + labQuiz2.hps)) * (GRADE_WEIGHTS.LAB_EXCERCISES * 100);
   const totalWeightedGrade = labExamWeight + labExercisesWeight;
 
   remarks.classList.remove("failed");
@@ -102,7 +110,7 @@ function estimateLabGrade() {
 
   pointGrade.textContent = getGradeEquivalent(totalWeightedGrade);
   remarks.textContent = getGradeRemarks(remarks, totalWeightedGrade);
-
-   outputSection.classList.add("is-visible");
+  renderGradingSystem(gradingSystemSection);
+  outputSection.classList.add("is-visible");
   gradeBreakdownSection.scrollIntoView({ behavior: "smooth", block: "center" });
 }

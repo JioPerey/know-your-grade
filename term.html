@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Know Your Grade</title>
+    <title>Term Grade | Know Your Grade</title>
     <link rel="icon" type="image/svg+xml" href="assets/k.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
     <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
     <!-- Collapsible Sidebar -->
-    <aside id="sidebar" class="sidebar" >
+    <aside id="sidebar" class="sidebar">
       <nav>
         <a href="index.html" class="nav-link">
           <div class="nav-icon-container">
@@ -39,7 +39,7 @@
           </div>
           <p class="nav-label">Lecture</p>
         </a>
-        <a href="laboratory.html" class="nav-link ">
+        <a href="laboratory.html" class="nav-link">
           <div class="nav-icon-container">
             <svg class="nav-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
               <path d="M200-120q-51 0-72.5-45.5T138-250l222-270v-240h-40q-17 0-28.5-11.5T280-800q0-17 11.5-28.5T320-840h320q17 0 28.5 11.5T680-800q0 17-11.5 28.5T640-760h-40v240l222 270q32 39 10.5 84.5T760-120H200Zm0-80h560L520-492v-268h-80v268L200-200Zm280-280Z"/>
@@ -47,13 +47,21 @@
           </div>
           <p class="nav-label">Laboratory</p>
         </a>
-        <a href="final-grade.html" class="nav-link active">
+        <a href="term.html" class="nav-link active">
+          <div class="nav-icon-container">
+            <svg class="nav-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+              <path d="M320-240h60v-80h80v-60h-80v-80h-60v80h-80v60h80v80Zm200-30h200v-60H520v60Zm0-100h200v-60H520v60Zm44-152 56-56 56 56 42-42-56-58 56-56-42-42-56 56-56-56-42 42 56 56-56 58 42 42Zm-314-70h200v-60H250v60Zm-50 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/>
+            </svg>
+          </div>
+          <p class="nav-label">Term</p>
+        </a>
+        <a href="semestral.html" class="nav-link">
           <div class="nav-icon-container">
             <svg class="nav-icon" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
               <path d="M300-520q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T360-660q0-25-17.5-42.5T300-720q-25 0-42.5 17.5T240-660q0 25 17.5 42.5T300-600Zm360 440q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41Zm42.5-97.5Q720-275 720-300t-17.5-42.5Q685-360 660-360t-42.5 17.5Q600-325 600-300t17.5 42.5Q635-240 660-240t42.5-17.5ZM216-160l-56-56 584-584 56 56-584 584Z"/>
             </svg>
           </div>
-          <p class="nav-label">Final Grade</p>
+          <p class="nav-label">Semestral</p>
         </a>
       </nav>
     </aside>
@@ -99,10 +107,10 @@
     </header>
 
     <main> 
-      <!-- Final Grade Section -->
-      <section id="finalGradeSection" class="final-grade-section reveal">
+      <!-- Term Grade Section -->
+      <section id="termGradeSection" class="term-grade-section reveal">
         <div class="heading">
-          <h1>Final Grade</h1>
+          <h1>Term Grade</h1>
         </div>
         <div class="card">
           <div class="form-field">
@@ -113,25 +121,25 @@
             <label for="labGradeInput">Laboratory (40%)</label>
             <input id="labGradeInput" type="number" min="0" max="100" placeholder="Enter your laboratory grade">
           </div>
-          <p id="finalGradeError" class="field-error"></p>
+          <p id="termGradeError" class="field-error"></p>
         </div>
       </section>
 
       <!-- Buttons -->
       <div class="actions reveal">
-        <button id="clearFinalGradeFieldsBtn" class="clear-btn">
+        <button id="clearTermGradeFieldsBtn" class="clear-btn">
           Clear
         </button>
-        <button id="estimateFinalGradeBtn" class="estimate-grade-btn">
-          Estimate Final Grade
+        <button id="estimateTermGradeBtn" class="estimate-grade-btn">
+          Estimate Grade
         </button>
       </div>
 
       <div id="outputSection" class="output-section">
         <div class="grid-md-2">
-          <!-- Final Grade Breakdown Sections -->
+          <!-- Term Grade Breakdown Sections -->
           <section id="gradeBreakdownSection" class="grade-breakdown-section reveal">
-            <h1>Final Grade Breakdown</h1>
+            <h1>Term Grade Breakdown</h1>
             <div class="card">
               <div class="computed-grade-container">
                 <div class="weighted-grade-container">
@@ -185,83 +193,7 @@
           </section>
     
           <!-- Grading System Section -->
-          <section class="grading-system-section reveal">
-            <h1>Grading System</h1>
-            <div class="card">
-              <table>     
-                <thead>
-                  <tr>
-                    <th>Grade Range</th>
-                    <th>Point Grade</th>
-                    <th>Remarks</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>100 - 96</td>
-                    <td>1.00</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>95 - 92</td>
-                    <td>1.25</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>91 - 88</td>
-                    <td>1.50</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>87 - 84</td>
-                    <td>1.75</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>83 - 80</td>
-                    <td>2.00</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>79 - 75</td>
-                    <td>2.25</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>74 - 70</td>
-                    <td>2.50</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>69 - 65</td>
-                    <td>2.75</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr>
-                    <td>64 - 60</td>
-                    <td>3.00</td>
-                    <td>PASSED</td>
-                  </tr>
-                  <tr class="failed-row">
-                    <td>59 - 0</td>
-                    <td>5.00</td>
-                    <td>FAILED</td>
-                  </tr>
-                  <tr class="muted-row">
-                    <td colspan="2">Incomplete</td>
-                    <td>INC</td>
-                  </tr>
-                  <tr class="muted-row">
-                    <td colspan="2">Officially Dropped</td>
-                    <td>OD</td>
-                  </tr>
-                  <tr class="muted-row">
-                    <td colspan="2">Unofficially Dropped</td>
-                    <td>UD</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <section id="termGradingSystem" class="grading-system-section reveal">
           </section>
         </div>
       </div>
@@ -291,6 +223,6 @@
       <img id="arrowUpIcon" class="arrow-up-icon" src="assets/icons/arrow-up-circle-icon.svg" alt="arrow up icon">
     </footer>
     <script src="scripts/shared.js"></script>
-    <script src="scripts/final-grade.js"></script>
+    <script src="scripts/term.js"></script>
   </body>
 </html>

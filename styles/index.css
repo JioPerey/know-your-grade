@@ -160,7 +160,6 @@ input::placeholder {
 }
 
 /* Buttons */
-
 .actions {
   display: flex;
   justify-content: center;
@@ -201,6 +200,12 @@ button {
  opacity: 0.8;
 }
 
+.term-grade-section,
+.sem-grade-section {
+  max-width: 800px;
+  margin-inline: auto;
+}
+
 /* Grade Breakdown */
 .grade-breakdown-section .card {
   display: flex;
@@ -220,7 +225,6 @@ button {
   justify-content: center;
   align-items: center;
 }
-
 
 .point-grade {
   font-size: 2.5rem;
